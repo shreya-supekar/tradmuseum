@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Traditional Museum - Full Star Ceiling</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aframe-teleport-controls@0.5.0/dist/aframe-teleport-controls.min.js"></script>
+</head>
+<body>
+    <a-scene background="color: #000000" vr-mode-ui="enabled: false">
+        
+        <!-- Camera with teleport -->
+        <a-entity id="rig" position="0 1.6 8">
+            <a-camera id="camera" wasd-controls look-controls>
+                <a-entity cursor="rayOrigin: mouse" raycaster="objects: .painting, .sculpture"></a-entity>
+            </a-camera>
+            <a-entity teleport-controls="button: trackpad; collisionEntities: .floor"></a-entity>
+        </a-entity>
+
+        <!-- Main Floor with subtle pattern -->
+        <a-plane class="floor" width="30" height="30" rotation="-90 0 0" position="0 0 0" 
+            color="#e0e0e0" roughness="0.6" metalness="0.1" shadow="receive: true"></a-plane>
+        
+        <!-- Floor border (decorative) -->
+        <a-ring radius-inner="14.5" radius-outer="15" rotation="-90 0 0" position="0 0.01 0" 
+            color="#aa8c6e"></a-ring>
+
+        <!-- WALLS -->
+        <!-- Back wall -->
+        <a-box position="0 2.5 -15" width="30" height="5" depth="1" color="#e8d8c0" roughness="0.8" shadow="receive: true"></a-box>
+        <!-- Left wall -->
+        <a-box position="-15 2.5 0" width="1" height="5" depth="30" color="#e8d8c0" roughness="0.8" shadow="receive: true"></a-box>
+        <!-- Right wall -->
+        <a-box position="15 2.5 0" width="1" height="5" depth="30" color="#e8d8c0" roughness="0.8" shadow="receive: true"></a-box>
+        <!-- Front wall parts (entrance) -->
+        <a-box position="-8 2.5 15" width="14" height="5" depth="1" color="#e8d8c0" roughness="0.8" shadow="receive: true"></a-box>
+        <a-box position="8 2.5 15" width="14" height="5" depth="1" color="#e8d8c0" roughness="0.8" shadow="receive: true"></a-box>
+
+        <!-- CLASSICAL PILLARS (8 total) -->
+        <!-- Back row -->
+        <a-cylinder position="-10 2.5 -12" radius="0.5" height="5" color="#f5f5f5" roughness="0.7" shadow="cast: true"></a-cylinder>
+        <a-cylinder position="0 2.5 -12" radius="0.5" height="5" color="#f5f5f5" roughness="0.7" shadow="cast: true"></a-cylinder>
+        <a-cylinder position="10 2.5 -12" radius="0.5" height="5" color="#f5f5f5" roughness="0.7" shadow="cast: true"></a-cylinder>
+        
+        <!-- Middle row -->
+        <a-cylinder position="-10 2.5 0" radius="0.5" height="5" color="#f5f5f5" roughness="0.7" shadow="cast: true"></a-cylinder>
+        <a-cylinder position="10 2.5 0" radius="0.5" height="5" color="#f5f5f5" roughness="0.7" shadow="cast: true"></a-cylinder>
+        
+        <!-- Front row -->
+        <a-cylinder position="-10 2.5 12" radius="0.5" height="5" color="#f5f5f5" roughness="0.7" shadow="cast: true"></a-cylinder>
+        <a-cylinder position="0 2.5 12" radius="0.5" height="5" color="#f5f5f5" roughness="0.7" shadow="cast: true"></a-cylinder>
+        <a-cylinder position="10 2.5 12" radius="0.5" height="5" color="#f5f5f5" roughness="0.7" shadow="cast: true"></a-cylinder>
+
+        <!-- LIGHTING -->
+        <a-light type="ambient" color="#ffffff" intensity="0.4"></a-light>
+        
+        <!-- Chandeliers (3) - dimmer to make stars more visible -->
+        <a-entity position="-8 4.5 0">
+            <a-sphere radius="0.3" color="#ffcc88" material="emissive: #ffaa66; emissiveIntensity: 1"></a-sphere>
+            <a-light type="point" color="#ffeedd" intensity="1" distance="15"></a-light>
+        </a-entity>
+        
+        <a-entity position="0 4.5 0">
+            <a-sphere radius="0.3" color="#ffcc88" material="emissive: #ffaa66; emissiveIntensity: 1"></a-sphere>
+            <a-light type="point" color="#ffeedd" intensity="1" distance="15"></a-light>
+        </a-entity>
+        
+        <a-entity position="8 4.5 0">
+            <a-sphere radius="0.3" color="#ffcc88" material="emissive: #ffaa66; emissiveIntensity: 1"></a-sphere>
+            <a-light type="point" color="#ffeedd" intensity="1" distance="15"></a-light>
+        </a-entity>
+
+        <!-- FULL STAR CEILING - 200+ STARS VISIBLE FROM BELOW -->
+        <a-entity id="ceiling" position="0 4.9 0"> <!-- Slightly lower to be more visible -->
+            <!-- Dark ceiling plane -->
+            <a-box width="32" height="0.1" depth="32" color="#0a0a1a" roughness="0.9" material="emissive: #000022; emissiveIntensity: 0.2"></a-box>
+            
+            <!-- STAR FIELD - 225 stars in a 15x15 grid with random offsets -->
+            <!-- This will create a dense star field covering the entire ceiling -->
+            
+            <!-- Generate stars using a loop in HTML (can't do loops in pure HTML, so manually created) -->
+            <!-- Row 1 (Z = -14) -->
+            <a-sphere class="star" position="-14 0.2 -14" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.15 -14" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.2 -14" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.1 -14" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.2 -14" radius="0.06" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.15 -14" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.2 -14" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.1 -14" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.2 -14" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.15 -14" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.2 -14" radius="0.07" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.1 -14" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.2 -14" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.15 -14" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.2 -14" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 2 (Z = -12) -->
+            <a-sphere class="star" position="-14 0.1 -12" radius="0.05" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.2 -12" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.15 -12" radius="0.04" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.2 -12" radius="0.06" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.1 -12" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.2 -12" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.15 -12" radius="0.04" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.2 -12" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.1 -12" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.2 -12" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.15 -12" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.2 -12" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.1 -12" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.2 -12" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.15 -12" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 3 (Z = -10) -->
+            <a-sphere class="star" position="-14 0.2 -10" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.1 -10" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.2 -10" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.15 -10" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.2 -10" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.1 -10" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.2 -10" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.15 -10" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.2 -10" radius="0.07" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.1 -10" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.2 -10" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.15 -10" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.2 -10" radius="0.07" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.1 -10" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.2 -10" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 4 (Z = -8) -->
+            <a-sphere class="star" position="-14 0.15 -8" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.2 -8" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.1 -8" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.2 -8" radius="0.07" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.15 -8" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.2 -8" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.1 -8" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.2 -8" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.15 -8" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.2 -8" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.1 -8" radius="0.05" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.2 -8" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.15 -8" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.2 -8" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.1 -8" radius="0.05" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 5 (Z = -6) -->
+            <a-sphere class="star" position="-14 0.2 -6" radius="0.06" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.15 -6" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.2 -6" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.1 -6" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.2 -6" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.15 -6" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.2 -6" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.1 -6" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.2 -6" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.15 -6" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.2 -6" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.1 -6" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.2 -6" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.15 -6" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.2 -6" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 6 (Z = -4) -->
+            <a-sphere class="star" position="-14 0.1 -4" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.2 -4" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.15 -4" radius="0.04" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.2 -4" radius="0.06" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.1 -4" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.2 -4" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.15 -4" radius="0.04" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.2 -4" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.1 -4" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.2 -4" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.15 -4" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.2 -4" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.1 -4" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.2 -4" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.15 -4" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 7 (Z = -2) -->
+            <a-sphere class="star" position="-14 0.2 -2" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.1 -2" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.2 -2" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.15 -2" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.2 -2" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.1 -2" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.2 -2" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.15 -2" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.2 -2" radius="0.07" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.1 -2" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.2 -2" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.15 -2" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.2 -2" radius="0.07" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.1 -2" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.2 -2" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 8 (Z = 0) -->
+            <a-sphere class="star" position="-14 0.15 0" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.2 0" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.1 0" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.2 0" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.15 0" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.2 0" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.1 0" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.2 0" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.15 0" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.2 0" radius="0.06" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.1 0" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.2 0" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.15 0" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.2 0" radius="0.06" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.1 0" radius="0.05" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 9 (Z = 2) -->
+            <a-sphere class="star" position="-14 0.2 2" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.15 2" radius="0.05" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.2 2" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.1 2" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.2 2" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.15 2" radius="0.05" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.2 2" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.1 2" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.2 2" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.15 2" radius="0.05" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.2 2" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.1 2" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.2 2" radius="0.06" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.15 2" radius="0.05" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.2 2" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 10 (Z = 4) -->
+            <a-sphere class="star" position="-14 0.1 4" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.2 4" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.15 4" radius="0.04" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.2 4" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.1 4" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.2 4" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.15 4" radius="0.04" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.2 4" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.1 4" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.2 4" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.15 4" radius="0.04" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.2 4" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.1 4" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.2 4" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.15 4" radius="0.04" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 11 (Z = 6) -->
+            <a-sphere class="star" position="-14 0.2 6" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.1 6" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.2 6" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.15 6" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.2 6" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.1 6" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.2 6" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.15 6" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.2 6" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.1 6" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.2 6" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.15 6" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.2 6" radius="0.07" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.1 6" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.2 6" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 12 (Z = 8) -->
+            <a-sphere class="star" position="-14 0.15 8" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.2 8" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.1 8" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.2 8" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.15 8" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.2 8" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.1 8" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.2 8" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.15 8" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.2 8" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.1 8" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.2 8" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.15 8" radius="0.04" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.2 8" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.1 8" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 13 (Z = 10) -->
+            <a-sphere class="star" position="-14 0.2 10" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.15 10" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.2 10" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.1 10" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.2 10" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.15 10" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.2 10" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.1 10" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.2 10" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.15 10" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.2 10" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.1 10" radius="0.04" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.2 10" radius="0.06" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.15 10" radius="0.05" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.2 10" radius="0.07" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 14 (Z = 12) -->
+            <a-sphere class="star" position="-14 0.1 12" radius="0.05" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.2 12" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.15 12" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.2 12" radius="0.06" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.1 12" radius="0.05" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.2 12" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.15 12" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.2 12" radius="0.06" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.1 12" radius="0.05" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.2 12" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.15 12" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.2 12" radius="0.06" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.1 12" radius="0.05" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.2 12" radius="0.07" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.15 12" radius="0.04" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            
+            <!-- Row 15 (Z = 14) -->
+            <a-sphere class="star" position="-14 0.2 14" radius="0.07" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-12 0.1 14" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-10 0.2 14" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-8 0.15 14" radius="0.04" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-6 0.2 14" radius="0.07" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-4 0.1 14" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="-2 0.2 14" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="0 0.15 14" radius="0.04" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="2 0.2 14" radius="0.07" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="4 0.1 14" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="6 0.2 14" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="8 0.15 14" radius="0.04" color="#ffffaa" material="emissive: #ffffaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="10 0.2 14" radius="0.07" color="#ffccaa" material="emissive: #ffccaa; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="12 0.1 14" radius="0.05" color="#ffffff" material="emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+            <a-sphere class="star" position="14 0.2 14" radius="0.06" color="#aaccff" material="emissive: #aaccff; emissiveIntensity: 2"></a-sphere>
+        </a-entity>
+
+        <!-- PAINTINGS (6 total) -->
+        
+        <!-- Back wall paintings -->
+        <a-entity class="painting" position="-5 2.5 -14.5">
+            <a-box width="2.2" height="2.2" depth="0.2" color="#8b4513" roughness="0.5" shadow="cast: true"></a-box>
+            <a-plane width="2" height="2" position="0 0 0.11" color="#8b4513" roughness="0.3"></a-plane>
+            <a-text value="The Harvest" color="white" align="center" position="0 -1.3 0.3" scale="0.2 0.2 0.2"></a-text>
+        </a-entity>
+        
+        <a-entity class="painting" position="5 2.5 -14.5">
+            <a-box width="2.2" height="2.2" depth="0.2" color="#8b4513" roughness="0.5" shadow="cast: true"></a-box>
+            <a-plane width="2" height="2" position="0 0 0.11" color="#5d8c6b" roughness="0.3"></a-plane>
+            <a-text value="Mountain View" color="white" align="center" position="0 -1.3 0.3" scale="0.2 0.2 0.2"></a-text>
+        </a-entity>
+
+        <!-- Left wall paintings -->
+        <a-entity class="painting" position="-14.5 2.5 -8" rotation="0 90 0">
+            <a-box width="2.2" height="2.2" depth="0.2" color="#8b4513" roughness="0.5" shadow="cast: true"></a-box>
+            <a-plane width="2" height="2" position="0 0 0.11" color="#aa7744" roughness="0.3"></a-plane>
+            <a-text value="Portrait of a Lady" color="white" align="center" position="0 -1.3 0.3" scale="0.2 0.2 0.2"></a-text>
+        </a-entity>
+        
+        <a-entity class="painting" position="-14.5 2.5 4" rotation="0 90 0">
+            <a-box width="2.2" height="2.2" depth="0.2" color="#8b4513" roughness="0.5" shadow="cast: true"></a-box>
+            <a-plane width="2" height="2" position="0 0 0.11" color="#aa4488" roughness="0.3"></a-plane>
+            <a-text value="Still Life" color="white" align="center" position="0 -1.3 0.3" scale="0.2 0.2 0.2"></a-text>
+        </a-entity>
+
+        <!-- Right wall paintings -->
+        <a-entity class="painting" position="14.5 2.5 -4" rotation="0 -90 0">
+            <a-box width="2.2" height="2.2" depth="0.2" color="#8b4513" roughness="0.5" shadow="cast: true"></a-box>
+            <a-plane width="2" height="2" position="0 0 -0.11" color="#4477aa" roughness="0.3"></a-plane>
+            <a-text value="Seascape" color="white" align="center" position="0 -1.3 -0.3" scale="0.2 0.2 0.2"></a-text>
+        </a-entity>
+        
+        <a-entity class="painting" position="14.5 2.5 8" rotation="0 -90 0">
+            <a-box width="2.2" height="2.2" depth="0.2" color="#8b4513" roughness="0.5" shadow="cast: true"></a-box>
+            <a-plane width="2" height="2" position="0 0 -0.11" color="#77aa55" roughness="0.3"></a-plane>
+            <a-text value="Forest Path" color="white" align="center" position="0 -1.3 -0.3" scale="0.2 0.2 0.2"></a-text>
+        </a-entity>
+
+        <!-- SCULPTURES (4 total on pedestals) -->
+        
+        <!-- Sculpture 1 - Classical figure (center left) -->
+        <a-entity class="sculpture" position="-6 0.8 0" scale="0.4 0.4 0.4">
+            <!-- Pedestal -->
+            <a-cylinder height="0.8" radius="0.7" position="0 -0.4 0" color="#b0a090" roughness="0.6" shadow="cast: true"></a-cylinder>
+            <a-torus radius="0.8" radius-tubular="0.05" rotation="90 0 0" position="0 0 0" color="#d4af37" metalness="0.8"></a-torus>
+            
+            <!-- Simple figure (David style) -->
+            <a-cylinder height="1.5" radius="0.15" position="0 1 0" color="#f0f0f0" roughness="0.3"></a-cylinder>
+            <a-sphere radius="0.25" position="0 1.9 0" color="#f0f0f0" roughness="0.3"></a-sphere>
+            <a-text value="David" color="white" align="center" position="0 2.5 0.8" scale="0.2 0.2 0.2"></a-text>
+        </a-entity>
+
+        <!-- Sculpture 2 - Female figure (center right) -->
+        <a-entity class="sculpture" position="6 0.8 0" scale="0.4 0.4 0.4">
+            <!-- Pedestal -->
+            <a-cylinder height="0.8" radius="0.7" position="0 -0.4 0" color="#b0a090" roughness="0.6" shadow="cast: true"></a-cylinder>
+            <a-torus radius="0.8" radius-tubular="0.05" rotation="90 0 0" position="0 0 0" color="#d4af37" metalness="0.8"></a-torus>
+            
+            <!-- Simple figure (Venus style) -->
+            <a-cylinder height="1.4" radius="0.12" position="0 1 0" color="#f0f0f0" roughness="0.3"></a-cylinder>
+            <a-sphere radius="0.2" position="0 1.8 0" color="#f0f0f0" roughness="0.3"></a-sphere>
+            <a-text value="Venus" color="white" align="center" position="0 2.3 0.8" scale="0.2 0.2 0.2"></a-text>
+        </a-entity>
+
+        <!-- Sculpture 3 - Thinker style (back left) -->
+        <a-entity class="sculpture" position="-4 0.8 -8" scale="0.35 0.35 0.35">
+            <!-- Pedestal -->
+            <a-cylinder height="0.8" radius="0.7" position="0 -0.4 0" color="#b0a090" roughness="0.6" shadow="cast: true"></a-cylinder>
+            
+            <!-- Simple seated figure -->
+            <a-box width="0.6" height="0.6" depth="0.6" position="0 0.4 0" color="#f0f0f0"></a-box>
+            <a-cylinder height="0.6" radius="0.2" position="0 1 0" color="#f0f0f0"></a-cylinder>
+            <a-sphere radius="0.25" position="0 1.4 0" color="#f0f0f0"></a-sphere>
+            <a-text value="The Thinker" color="white" align="center" position="0 2 0.8" scale="0.2 0.2 0.2"></a-text>
+        </a-entity>
+
+        <!-- Sculpture 4 - Abstract (back right) -->
+        <a-entity class="sculpture" position="5 0.8 -7" scale="0.4 0.4 0.4">
+            <!-- Pedestal -->
+            <a-cylinder height="0.8" radius="0.7" position="0 -0.4 0" color="#b0a090" roughness="0.6" shadow="cast: true"></a-cylinder>
+            
+            <!-- Abstract geometric -->
+            <a-box width="0.8" height="0.8" depth="0.8" position="0 0.8 0" color="#c0c0c0" metalness="0.5"></a-box>
+            <a-sphere radius="0.3" position="0 1.5 0" color="#d4af37" metalness="0.8"></a-sphere>
+            <a-text value="Abstract Form" color="white" align="center" position="0 2.2 0.8" scale="0.2 0.2 0.2"></a-text>
+        </a-entity>
+
+        <!-- Information panel (appears on click) -->
+        <a-plane id="info-panel" position="0 1.8 -3" width="2" height="1" color="#000000" opacity="0" 
+            material="emissive: #996633" look-at="[camera]">
+            <a-text id="info-text" value="" color="#f0e68c" align="center" width="1.8" position="0 0 0.01"></a-text>
+        </a-plane>
+
+        <!-- Welcome sign -->
+        <a-entity position="0 2 13">
+            <a-box width="3" height="1.5" depth="0.3" color="#8b4513"></a-box>
+            <a-text value="WELCOME" color="gold" align="center" position="0 0.2 0.2" scale="0.3 0.3 0.3"></a-text>
+            <a-text value="GRAND MUSEUM" color="white" align="center" position="0 -0.3 0.2" scale="0.2 0.2 0.2"></a-text>
+        </a-entity>
+
+        <!-- Benches -->
+        <a-box position="-3 0.3 10" width="2" height="0.3" depth="1" color="#8b4513" shadow="cast: true"></a-box>
+        <a-box position="3 0.3 10" width="2" height="0.3" depth="1" color="#8b4513" shadow="cast: true"></a-box>
+
+        <!-- Simple interaction script -->
+        <script>
+            // Info panel elements
+            const panel = document.getElementById('info-panel');
+            const infoText = document.getElementById('info-text');
+            
+            // Add click handlers to paintings and sculptures
+            document.querySelectorAll('.painting, .sculpture').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    // Get the text element
+                    const textEl = el.querySelector('a-text');
+                    if (textEl && panel && infoText) {
+                        // Get the artwork name
+                        let name = textEl.getAttribute('value');
+                        
+                        // Show info panel
+                        infoText.setAttribute('value', name);
+                        panel.setAttribute('opacity', '0.9');
+                        panel.setAttribute('material', 'emissiveIntensity', '0.5');
+                        
+                        // Hide after 3 seconds
+                        if (window.infoTimeout) clearTimeout(window.infoTimeout);
+                        window.infoTimeout = setTimeout(() => {
+                            panel.setAttribute('opacity', '0');
+                        }, 3000);
+                        
+                        // Brief highlight effect
+                        el.setAttribute('material', 'emissive', '#996633');
+                        el.setAttribute('material', 'emissiveIntensity', '0.2');
+                        setTimeout(() => {
+                            el.setAttribute('material', 'emissive', '#000000');
+                        }, 200);
+                    }
+                });
+            });
+
+            // Twinkling stars effect - make all stars twinkle
+            setInterval(() => {
+                document.querySelectorAll('.star').forEach(star => {
+                    // Random twinkling
+                    if (Math.random() > 0.8) {
+                        const bright = 1 + Math.random() * 3;
+                        star.setAttribute('material', 'emissiveIntensity', bright);
+                        
+                        // Reset after short delay
+                        setTimeout(() => {
+                            star.setAttribute('material', 'emissiveIntensity', 2);
+                        }, 150);
+                    }
+                });
+            }, 300);
+        </script>
+    </a-scene>
+
+    <!-- Minimal instructions -->
+    <div style="position: fixed; bottom: 10px; left: 10px; color: white; background: rgba(0,0,0,0.7); padding: 8px 15px; border-radius: 20px; font-family: Arial; font-size: 14px; border: 1px solid gold; z-index: 9999;">
+        🏛️ Click art for info | Trackpad to teleport | ✨ 225+ twinkling stars
+    </div>
+</body>
+</html>
